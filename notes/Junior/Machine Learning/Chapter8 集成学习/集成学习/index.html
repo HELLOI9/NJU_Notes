@@ -1,0 +1,4679 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Studying at The School of Intelligent Software and Engineering of Nanjing University">
+      
+      
+      
+        <link rel="canonical" href="https://helloi9.github.io/NJU_Notes/notes/Junior/Machine%20Learning/Chapter8%20%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>集成学习 - HELLOI's Course Note</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Sans:300,300i,400,400i,700,700i%7CFira+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Fira Sans";--md-code-font:"Fira Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#一集成学习的基本概念" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../../.." title="HELLOI&#39;s Course Note" class="md-header__button md-logo" aria-label="HELLOI's Course Note" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HELLOI's Course Note
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              集成学习
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/helloi9/NJU_Notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    helloi9/NJU_Notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../index.md" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Course Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../blog/Codeforces/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Blog
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="HELLOI&#39;s Course Note" class="md-nav__button md-logo" aria-label="HELLOI's Course Note" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    HELLOI's Course Note
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/helloi9/NJU_Notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    helloi9/NJU_Notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Course Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../index.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Junior
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Junior
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_1" id="__nav_2_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Business Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Business Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Business%20Model/%E5%95%86%E4%B8%9A%E6%A8%A1%E5%BC%8F%E7%94%BB%E5%B8%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    商业模式画布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Business%20Model/%E5%AE%A2%E6%88%B7%E5%85%B3%E7%B3%BB%EF%BC%88Customer%20Relationship%EF%BC%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    客户关系（Customer Relationship）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Business%20Model/%E5%AE%A2%E6%88%B7%E7%BB%86%E5%88%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    客户细分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Business%20Model/%E6%94%B6%E5%85%A5%E6%9D%A5%E6%BA%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    收入来源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Business%20Model/%E6%B8%A0%E9%81%93%E9%80%9A%E8%B7%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渠道通路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compiler Principles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Compiler Principles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2_1" id="__nav_2_2_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter3/NFA%E4%B8%8EDFA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NFA与DFA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2_2" id="__nav_2_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/FIRST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FIRST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/FOLLOW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FOLLOW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/LL%281%29%E6%96%87%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LL(1)文法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/LR%280%29%E6%96%87%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LR(0)文法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/LR%281%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LR(1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/LR%E5%88%86%E6%9E%90%E5%99%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LR分析器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/SLR%281%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLR(1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter4/%E8%87%AA%E5%BA%95%E5%90%91%E4%B8%8A%E7%9A%84%E8%AF%AD%E6%B3%95%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自底向上的语法分析技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2_3" id="__nav_2_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter5/%E8%AF%AD%E6%B3%95%E5%88%B6%E5%AF%BC%E5%AE%9A%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语法制导定义
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Compiler%20Principles/Chapter5/%E8%AF%AD%E6%B3%95%E5%88%B6%E5%AF%BC%E7%BF%BB%E8%AF%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语法制导翻译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Sophomore/New%20Technologies%20in%20Mobile%20Networks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophomore
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sophomore
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Sophomore/Computer%20Operating%20Systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computer Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Computer Operating Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_2" id="__nav_2_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chap Lab
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chap Lab
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap%20Lab/Lab2-%E5%8D%8F%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab2-协程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_3" id="__nav_2_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chap1 绪论
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chap1 绪论
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap1%20%E7%BB%AA%E8%AE%BA/%E5%90%84%E7%A7%8D%E8%A7%86%E8%A7%92%E4%B8%8B%E7%9A%84%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各种视角下的操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap1%20%E7%BB%AA%E8%AE%BA/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统的发展历程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_4" id="__nav_2_3_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chap2 并发
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chap2 并发
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap2%20%E5%B9%B6%E5%8F%91/1.%E5%A4%9A%E5%A4%84%E7%90%86%E5%99%A8%E7%BC%96%E7%A8%8BMultiprocessor%20Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.多处理器编程Multiprocessor Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap2%20%E5%B9%B6%E5%8F%91/2.%E4%BA%92%E6%96%A5%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.互斥基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap2%20%E5%B9%B6%E5%8F%91/3.%E4%BA%92%E6%96%A5%E8%BF%9B%E9%98%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.互斥进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap2%20%E5%B9%B6%E5%8F%91/4.%E5%90%8C%E6%AD%A5%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.同步基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap2%20%E5%B9%B6%E5%8F%91/5.%E5%90%8C%E6%AD%A5%E8%BF%9B%E9%98%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.同步进阶
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_5" id="__nav_2_3_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chap3 虚拟化
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chap3 虚拟化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Computer%20Operating%20Systems/Chap3%20%E8%99%9A%E6%8B%9F%E5%8C%96/%E8%BF%9B%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    进程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations of Data Management
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations of Data Management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter1/Chapter1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_2_3" id="__nav_2_3_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter2/Chapter2-1-%E5%85%B3%E7%B3%BB%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter2-1-关系数据模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter2/Chapter2-2-%E5%85%B3%E7%B3%BB%E4%BB%A3%E6%95%B0%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%BF%90%E7%AE%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter2-2-关系代数的基本运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter2/Chapter2-3-%E5%85%B3%E7%B3%BB%E4%BB%A3%E6%95%B0%E6%89%A9%E5%85%85%E8%BF%90%E7%AE%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter2-3-关系代数扩充运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_2_4" id="__nav_2_3_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter3/Chapter3-1-SQL%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E5%AE%9A%E4%B9%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter3-1-SQL数据库的定义
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter3/Chapter3-2-SQL%E6%95%B0%E6%8D%AE%E6%9F%A5%E8%AF%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter3-2-SQL数据查询
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter3/Chapter3-3-SQL%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9B%B4%E6%96%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter3-3-SQL数据库更新
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter4/Chapter4-%E6%95%B0%E6%8D%AE%E5%BA%93%E5%AE%89%E5%85%A8%E5%AE%8C%E6%95%B4%E6%80%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_2_6" id="__nav_2_3_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter8
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapter8
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Foundations%20of%20Data%20Management/Chapter8/Chpater8-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%BC%96%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chpater8-数据库编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../Sophomore/Internet%20Computing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Computing
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_3" id="__nav_2_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internet Computing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Internet%20Computing/1-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%92%8C%E5%9B%A0%E7%89%B9%E7%BD%91/1-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%92%8C%E5%9B%A0%E7%89%B9%E7%BD%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1-计算机网络和因特网
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Internet%20Computing/2-%E5%BA%94%E7%94%A8%E5%B1%82/2-%E5%BA%94%E7%94%A8%E5%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-应用层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_3_4" id="__nav_2_3_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-运输层
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3-运输层
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Internet%20Computing/3-%E8%BF%90%E8%BE%93%E5%B1%82/3-%E8%BF%90%E8%BE%93%E5%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-运输层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Internet%20Computing/3-%E8%BF%90%E8%BE%93%E5%B1%82/3-%E8%BF%90%E8%BE%93%E5%B1%822/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-运输层2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Internet%20Computing/3-%E8%BF%90%E8%BE%93%E5%B1%82/3-%E8%BF%90%E8%BE%93%E5%B1%823/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-运输层3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Internet%20Computing/3-%E8%BF%90%E8%BE%93%E5%B1%82/3-%E8%BF%90%E8%BE%93%E5%B1%824/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-运输层4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Sophomore/Software%20Engineering%20and%20Computing%20II/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Engineering and Computing II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../未命名.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    未命名
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../blog/Codeforces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codeforces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#一集成学习的基本概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、集成学习的基本概念
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、集成学习的基本概念">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-集成学习的理论基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 集成学习的理论基础
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-集成学习的分类" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 集成学习的分类
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-学习器结合能够提升性能的原因" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 学习器结合能够提升性能的原因
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#二boosting-与-adaboost-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、Boosting 与 AdaBoost ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、Boosting 与 AdaBoost ⭐⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-boosting-基本思想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Boosting 基本思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-adaboost-算法流程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. AdaBoost 算法流程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. AdaBoost 算法流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1初始化样本权重" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1：初始化样本权重
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2训练基学习器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2：训练基学习器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3计算加权错误率" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3：计算加权错误率
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4计算基学习器权重" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4：计算基学习器权重
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5更新样本权重" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5：更新样本权重
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6最终加权投票" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6：最终加权投票
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#重要性质" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重要性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-adaboost-数学推导-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. AdaBoost 数学推导 ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. AdaBoost 数学推导 ⭐⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1加法模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （1）加法模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2指数损失函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （2）指数损失函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3为什么可以使用指数损失" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （3）为什么可以使用指数损失？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4学习器权重-alpha_t-的推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （4）学习器权重 \(\alpha_t\) 的推导
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5样本权重更新公式的推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （5）样本权重更新公式的推导
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6为什么每轮最小化加权错误率" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （6）为什么每轮最小化加权错误率？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-adaboost-的两种训练实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. AdaBoost 的两种训练实现
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#三bagging-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Bagging ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Bagging ⭐⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-基本思想" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 基本思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-自助采样bootstrap-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 自助采样（Bootstrap Sampling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-结合策略" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 结合策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-包外估计oob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 包外估计（OOB）⭐⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-为什么-bagging-能降低方差" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 为什么 Bagging 能降低方差？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-时间复杂度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 时间复杂度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#四随机森林random-forest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、随机森林（Random Forest）⭐⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、随机森林（Random Forest）⭐⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-基本思想_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 基本思想
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-属性选择过程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 属性选择过程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-随机森林为什么可能优于-bagging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 随机森林为什么可能优于 Bagging？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#五三种经典集成算法对比-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、三种经典集成算法对比 ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#六学习器结合策略-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、学习器结合策略 ⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、学习器结合策略 ⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-平均法averaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 平均法（Averaging）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 平均法（Averaging）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#简单平均法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        简单平均法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#加权平均法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加权平均法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-投票法voting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 投票法（Voting）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 投票法（Voting）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#绝对多数投票法majority-voting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        绝对多数投票法（Majority Voting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#相对多数投票法plurality-voting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相对多数投票法（Plurality Voting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#加权投票法weighted-voting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加权投票法（Weighted Voting）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#硬投票与软投票" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬投票与软投票
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-学习法stacking-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 学习法——Stacking ⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-贝叶斯模型平均bma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 贝叶斯模型平均（BMA）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#七误差分歧分解-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、误差－分歧分解 ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="七、误差－分歧分解 ⭐⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-基本定义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 基本定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-数学推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 数学推导
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-重要结论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 重要结论
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-为什么不能直接优化该公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 为什么不能直接优化该公式？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-与偏差方差分解的区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 与偏差－方差分解的区别
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#八多样性度量-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、多样性度量 ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="八、多样性度量 ⭐⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-不合度量disagreement-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 不合度量（Disagreement Measure）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-相关系数correlation-coefficient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 相关系数（Correlation Coefficient）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-q-统计量q-statistic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Q-统计量（Q-Statistic）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-κ-统计量kappa-statistic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. κ-统计量（Kappa Statistic）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-κ-误差图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. κ-误差图
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#九多样性增强策略-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、多样性增强策略 ⭐⭐
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="九、多样性增强策略 ⭐⭐">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-数据样本扰动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 数据样本扰动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-输入属性扰动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 输入属性扰动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-输出表示扰动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 输出表示扰动
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-算法参数扰动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 算法参数扰动
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#十选择性集成selective-ensemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、选择性集成（Selective Ensemble）⭐
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#十一本章重难点速记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、本章重难点速记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/helloi9/NJU_Notes/edit/main/docs/notes/Junior/Machine Learning/Chapter8 集成学习/集成学习.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h2 id="一集成学习的基本概念">一、集成学习的基本概念<a class="headerlink" href="#一集成学习的基本概念" title="Permanent link">&para;</a></h2>
+<p>集成学习通过构建并结合多个个体学习器来完成学习任务，从而提高模型的泛化性能。</p>
+<p><strong>核心思想——好而不同（Accurate and Diverse）</strong></p>
+<ul>
+<li><strong>好（准确性）</strong>：个体学习器具有一定的预测能力。</li>
+<li><strong>不同（多样性）</strong>：个体学习器之间具有差异，预测错误具有互补性。</li>
+</ul>
+<h3 id="1-集成学习的理论基础">1. 集成学习的理论基础<a class="headerlink" href="#1-集成学习的理论基础" title="Permanent link">&para;</a></h3>
+<p>考虑二分类问题，假设 <span class="arithmatex">\(T\)</span> 个基分类器的错误率均为 <span class="arithmatex">\(\epsilon\)</span>，错误事件相互独立，采用多数投票法：</p>
+<div class="arithmatex">\[ H(x)=\operatorname{sign}\left(\sum_{i=1}^{T}h_i(x)\right) \]</div>
+<p>假设 <span class="arithmatex">\(T\)</span> 为奇数，集成错误率为：</p>
+<div class="arithmatex">\[ P(H(x)\neq f(x)) =\sum_{k=0}^{\lfloor T/2\rfloor} \binom{T}{k}(1-\epsilon)^k\epsilon^{T-k} \]</div>
+<p>其中 <span class="arithmatex">\(k\)</span> 表示预测正确的分类器数量。</p>
+<p>当 <span class="arithmatex">\(\epsilon&lt;0.5\)</span> 时，由 Hoeffding 不等式：</p>
+<div class="arithmatex">\[ P(H(x)\neq f(x)) \leq \exp\left(-\frac12T(1-2\epsilon)^2\right) \]</div>
+<p><strong>结论：</strong> 当个体分类器优于随机猜测且错误事件相互独立时，随着分类器数量增加，集成错误率呈指数级趋于零。</p>
+<p>实际任务中，基学习器的错误往往存在相关性，且准确性与多样性之间存在冲突。</p>
+<h3 id="2-集成学习的分类">2. 集成学习的分类<a class="headerlink" href="#2-集成学习的分类" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>代表算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列化方法</td>
+<td>个体学习器存在强依赖关系，串行训练</td>
+<td>AdaBoost、Gradient Boosting</td>
+</tr>
+<tr>
+<td>并行化方法</td>
+<td>个体学习器可分别训练，并行生成</td>
+<td>Bagging、随机森林</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-学习器结合能够提升性能的原因">3. 学习器结合能够提升性能的原因<a class="headerlink" href="#3-学习器结合能够提升性能的原因" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>统计原因</strong>：训练样本有限，存在多个表现相近的假设，集成可以降低选错假设的风险。</li>
+<li><strong>计算原因</strong>：学习算法可能陷入局部最优，集成可以减小单次优化失败的影响。</li>
+<li><strong>表示原因</strong>：单个学习器的假设空间有限，集成可以增强整体表达能力。</li>
+</ul>
+<hr />
+<h1 id="二boosting-与-adaboost-">二、Boosting 与 AdaBoost ⭐⭐⭐<a class="headerlink" href="#二boosting-与-adaboost-" title="Permanent link">&para;</a></h1>
+<h2 id="1-boosting-基本思想">1. Boosting 基本思想<a class="headerlink" href="#1-boosting-基本思想" title="Permanent link">&para;</a></h2>
+<p>逐轮训练基学习器，后续学习器更加关注已有模型未能正确处理的样本，最终将多个学习器进行组合。</p>
+<p>主要特点：</p>
+<ul>
+<li>基学习器之间存在强依赖关系。</li>
+<li>串行训练。</li>
+<li>通常主要降低偏差（Bias）。</li>
+<li>适合将多个较弱的学习器组合为强学习器。</li>
+</ul>
+<h2 id="2-adaboost-算法流程">2. AdaBoost 算法流程<a class="headerlink" href="#2-adaboost-算法流程" title="Permanent link">&para;</a></h2>
+<p>设训练集包含 <span class="arithmatex">\(m\)</span> 个样本，<span class="arithmatex">\(y_i\in\{-1,+1\}\)</span>，训练轮数为 <span class="arithmatex">\(T\)</span>。</p>
+<h3 id="step-1初始化样本权重">Step 1：初始化样本权重<a class="headerlink" href="#step-1初始化样本权重" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ \mathcal D_1(x_i)=\frac1m \]</div>
+<p>初始时所有样本具有相同的重要性。</p>
+<h3 id="step-2训练基学习器">Step 2：训练基学习器<a class="headerlink" href="#step-2训练基学习器" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ h_t=\mathfrak L(D,\mathcal D_t) \]</div>
+<h3 id="step-3计算加权错误率">Step 3：计算加权错误率<a class="headerlink" href="#step-3计算加权错误率" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ \epsilon_t=\sum_{i=1}^{m} \mathcal D_t(x_i)\mathbb I(h_t(x_i)\neq y_i) \]</div>
+<p>即所有分类错误样本的权重之和。</p>
+<p>要求基分类器优于随机猜测，即 <span class="arithmatex">\(\epsilon_t&lt;0.5\)</span>。</p>
+<h3 id="step-4计算基学习器权重">Step 4：计算基学习器权重<a class="headerlink" href="#step-4计算基学习器权重" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ \alpha_t=\frac12\ln\frac{1-\epsilon_t}{\epsilon_t} \]</div>
+<ul>
+<li>错误率越低，学习器权重越大。</li>
+<li><span class="arithmatex">\(\epsilon_t=0.5\)</span> 时，<span class="arithmatex">\(\alpha_t=0\)</span>。</li>
+<li><span class="arithmatex">\(\epsilon_t&gt;0.5\)</span> 时，<span class="arithmatex">\(\alpha_t&lt;0\)</span>，课件算法停止训练。</li>
+</ul>
+<h3 id="step-5更新样本权重">Step 5：更新样本权重<a class="headerlink" href="#step-5更新样本权重" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ \mathcal D_{t+1}(x_i) = \frac{\mathcal D_t(x_i)e^{-\alpha_ty_ih_t(x_i)}}{Z_t} \]</div>
+<p>等价于：</p>
+<div class="arithmatex">\[ \mathcal D_{t+1}(x_i)= \frac{\mathcal D_t(x_i)}{Z_t} \begin{cases} e^{-\alpha_t},&amp;分类正确\\ e^{\alpha_t},&amp;分类错误 \end{cases} \]</div>
+<p>其中 <span class="arithmatex">\(Z_t\)</span> 为归一化因子，保证权重之和为 1。</p>
+<div class="arithmatex">\[ Z_t=\sum_{i=1}^{m} \mathcal D_t(x_i)e^{-\alpha_ty_ih_t(x_i)} \]</div>
+<h3 id="step-6最终加权投票">Step 6：最终加权投票<a class="headerlink" href="#step-6最终加权投票" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ H(x)=\operatorname{sign} \left(\sum_{t=1}^{T}\alpha_th_t(x)\right) \]</div>
+<p><strong>注意区分两种权重：</strong></p>
+<table>
+<thead>
+<tr>
+<th>权重</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\mathcal D_t(x_i)\)</span></td>
+<td>样本权重，决定训练时关注哪些样本</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\alpha_t\)</span></td>
+<td>学习器权重，决定最终投票时相信哪个模型</td>
+</tr>
+</tbody>
+</table>
+<h3 id="重要性质">重要性质<a class="headerlink" href="#重要性质" title="Permanent link">&para;</a></h3>
+<p>当 <span class="arithmatex">\(0&lt;\epsilon_t&lt;0.5\)</span> 时，按照标准 AdaBoost 公式更新后：</p>
+<ul>
+<li>本轮分错样本的新权重之和为 <span class="arithmatex">\(0.5\)</span>。</li>
+<li>本轮分对样本的新权重之和为 <span class="arithmatex">\(0.5\)</span>。</li>
+</ul>
+<p>因此，下一轮学习器如果完全重复上一轮的预测，其加权错误率将恰好为 <span class="arithmatex">\(0.5\)</span>。</p>
+<hr />
+<h2 id="3-adaboost-数学推导-">3. AdaBoost 数学推导 ⭐⭐⭐<a class="headerlink" href="#3-adaboost-数学推导-" title="Permanent link">&para;</a></h2>
+<p>AdaBoost 的本质是采用<strong>前向分步优化策略，最小化指数损失函数的加法模型</strong>。</p>
+<h3 id="1加法模型">（1）加法模型<a class="headerlink" href="#1加法模型" title="Permanent link">&para;</a></h3>
+<p>将集成模型的实数得分记为：</p>
+<div class="arithmatex">\[ F_T(x)=\sum_{t=1}^{T}\alpha_th_t(x) \]</div>
+<p>每一轮增加一个新的学习器：</p>
+<div class="arithmatex">\[ F_t(x)=F_{t-1}(x)+\alpha_th_t(x) \]</div>
+<p>最终分类结果为 <span class="arithmatex">\(\operatorname{sign}(F_T(x))\)</span>。</p>
+<h3 id="2指数损失函数">（2）指数损失函数<a class="headerlink" href="#2指数损失函数" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ \ell_{\exp}(F\mid\mathcal D) =\mathbb E_{x\sim\mathcal D} [e^{-f(x)F(x)}] \]</div>
+<p>其中 <span class="arithmatex">\(f(x)F(x)\)</span> 表示未归一化分类间隔。</p>
+<ul>
+<li>正确且置信程度高，损失较小。</li>
+<li>分类错误，损失较大。</li>
+<li>严重分类错误，损失呈指数级增长。</li>
+</ul>
+<p>指数损失是 0/1 损失的上界：</p>
+<div class="arithmatex">\[ \mathbb I(yF(x)\leq0)\leq e^{-yF(x)} \]</div>
+<h3 id="3为什么可以使用指数损失">（3）为什么可以使用指数损失？<a class="headerlink" href="#3为什么可以使用指数损失" title="Permanent link">&para;</a></h3>
+<p>令 <span class="arithmatex">\(p=P(y=1\mid x)\)</span>，则条件指数损失为：</p>
+<div class="arithmatex">\[ L(F)=pe^{-F}+(1-p)e^F \]</div>
+<p>求导并令其为零：</p>
+<div class="arithmatex">\[ -pe^{-F}+(1-p)e^F=0 \]</div>
+<p>得到：</p>
+<div class="arithmatex">\[ F^*(x)=\frac12\ln \frac{P(y=1\mid x)}{P(y=-1\mid x)} \]</div>
+<p>因此：</p>
+<div class="arithmatex">\[ \operatorname{sign}(F^*(x)) =\arg\max_{y\in\{-1,+1\}}P(y\mid x) \]</div>
+<p><strong>结论：</strong> 指数损失的总体最优分类决策与贝叶斯最优分类决策一致，因此是 0/1 损失的一致替代函数。</p>
+<h3 id="4学习器权重-alpha_t-的推导">（4）学习器权重 <span class="arithmatex">\(\alpha_t\)</span> 的推导<a class="headerlink" href="#4学习器权重-alpha_t-的推导" title="Permanent link">&para;</a></h3>
+<p>当前分布下的指数损失：</p>
+<div class="arithmatex">\[ \begin{aligned} L(\alpha_t) &amp;=\mathbb E_{\mathcal D_t} [e^{-\alpha_tf(x)h_t(x)}]\\ &amp;=(1-\epsilon_t)e^{-\alpha_t} +\epsilon_te^{\alpha_t} \end{aligned} \]</div>
+<p>对 <span class="arithmatex">\(\alpha_t\)</span> 求导：</p>
+<div class="arithmatex">\[ -(1-\epsilon_t)e^{-\alpha_t} +\epsilon_te^{\alpha_t}=0 \]</div>
+<p>整理得到：</p>
+<div class="arithmatex">\[ e^{2\alpha_t}=\frac{1-\epsilon_t}{\epsilon_t} \]</div>
+<p>因此：</p>
+<div class="arithmatex">\[ \alpha_t=\frac12\ln\frac{1-\epsilon_t}{\epsilon_t} \]</div>
+<h3 id="5样本权重更新公式的推导">（5）样本权重更新公式的推导<a class="headerlink" href="#5样本权重更新公式的推导" title="Permanent link">&para;</a></h3>
+<p>整体指数损失：</p>
+<div class="arithmatex">\[ L(F_t)= \mathbb E_{\mathcal D} [e^{-f(x)F_{t-1}(x)} e^{-\alpha_tf(x)h_t(x)}] \]</div>
+<p>已有模型在样本上的指数损失自然成为该样本的重要性权重：</p>
+<div class="arithmatex">\[ \mathcal D_t(x)\propto \mathcal D(x)e^{-f(x)F_{t-1}(x)} \]</div>
+<p>利用：</p>
+<div class="arithmatex">\[ F_t=F_{t-1}+\alpha_th_t \]</div>
+<p>得到：</p>
+<div class="arithmatex">\[ \mathcal D_{t+1}(x) \propto \mathcal D_t(x)e^{-\alpha_tf(x)h_t(x)} \]</div>
+<p>归一化即可得到样本权重更新公式。</p>
+<h3 id="6为什么每轮最小化加权错误率">（6）为什么每轮最小化加权错误率？<a class="headerlink" href="#6为什么每轮最小化加权错误率" title="Permanent link">&para;</a></h3>
+<p>利用泰勒展开：</p>
+<div class="arithmatex">\[ e^{-f(x)h(x)} \approx1-f(x)h(x)+\frac12 \]</div>
+<p>因为 <span class="arithmatex">\(f(x),h(x)\in\{-1,+1\}\)</span>，所以：</p>
+<div class="arithmatex">\[ f(x)h(x)=1-2\mathbb I(f(x)\neq h(x)) \]</div>
+<p>因此最优基学习器满足：</p>
+<div class="arithmatex">\[ \begin{aligned} h_t &amp;=\arg\max_h\mathbb E_{\mathcal D_t}[f(x)h(x)]\\ &amp;=\arg\min_h\mathbb E_{\mathcal D_t} [\mathbb I(f(x)\neq h(x))] \end{aligned} \]</div>
+<p>即每轮寻找加权分类错误率尽可能低的学习器。</p>
+<h2 id="4-adaboost-的两种训练实现">4. AdaBoost 的两种训练实现<a class="headerlink" href="#4-adaboost-的两种训练实现" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重赋权法（Re-weighting）</td>
+<td>直接修改样本权重，要求算法支持加权训练</td>
+</tr>
+<tr>
+<td>重采样法（Re-sampling）</td>
+<td>按样本权重重新采样构造训练集</td>
+</tr>
+</tbody>
+</table>
+<p>重采样法可以通过重新抽样获得“重启动”机会，避免训练过程过早停止。</p>
+<p><strong>缺点：</strong> AdaBoost 会持续关注难分类样本，因此可能对异常值和错误标签较为敏感。</p>
+<hr />
+<h1 id="三bagging-">三、Bagging ⭐⭐⭐<a class="headerlink" href="#三bagging-" title="Permanent link">&para;</a></h1>
+<h2 id="1-基本思想">1. 基本思想<a class="headerlink" href="#1-基本思想" title="Permanent link">&para;</a></h2>
+<p>Bagging = Bootstrap Aggregating，即自助聚合。</p>
+<p>通过自助采样构造多个不同的训练集，分别训练基学习器，最终通过投票或平均进行结合。</p>
+<p>特点：</p>
+<ul>
+<li>基学习器可以并行训练。</li>
+<li>通过样本随机性产生多样性。</li>
+<li>通常主要降低方差（Variance）。</li>
+<li>对不剪枝决策树等不稳定学习器效果较好。</li>
+</ul>
+<h2 id="2-自助采样bootstrap-sampling">2. 自助采样（Bootstrap Sampling）<a class="headerlink" href="#2-自助采样bootstrap-sampling" title="Permanent link">&para;</a></h2>
+<p>从包含 <span class="arithmatex">\(m\)</span> 个样本的训练集中，有放回地随机抽取 <span class="arithmatex">\(m\)</span> 次，构造新的训练集。</p>
+<p>某个样本一次未被抽中的概率：</p>
+<div class="arithmatex">\[ 1-\frac1m \]</div>
+<p>连续 <span class="arithmatex">\(m\)</span> 次均未被抽中的概率：</p>
+<div class="arithmatex">\[ \left(1-\frac1m\right)^m \]</div>
+<p>当 <span class="arithmatex">\(m\rightarrow\infty\)</span>：</p>
+<div class="arithmatex">\[ \lim_{m\rightarrow\infty} \left(1-\frac1m\right)^m =\frac1e\approx36.8\% \]</div>
+<p><strong>重要结论：</strong></p>
+<ul>
+<li>新训练集仍包含 <span class="arithmatex">\(m\)</span> 个样本，允许重复。</li>
+<li>平均约包含原始训练集中 63.2% 的不同样本。</li>
+<li>约 36.8% 的原始样本未被抽中，称为包外样本。</li>
+</ul>
+<h2 id="3-结合策略">3. 结合策略<a class="headerlink" href="#3-结合策略" title="Permanent link">&para;</a></h2>
+<p>分类任务采用相对多数投票：</p>
+<div class="arithmatex">\[ H(x)=\arg\max_{y\in\mathcal Y} \sum_{t=1}^{T}\mathbb I(h_t(x)=y) \]</div>
+<p>回归任务采用简单平均：</p>
+<div class="arithmatex">\[ H(x)=\frac1T\sum_{t=1}^{T}h_t(x) \]</div>
+<h2 id="4-包外估计oob">4. 包外估计（OOB）⭐⭐⭐<a class="headerlink" href="#4-包外估计oob" title="Permanent link">&para;</a></h2>
+<p>对样本 <span class="arithmatex">\(x\)</span> 进行包外预测时，仅使用训练过程中没有见过该样本的基学习器。</p>
+<div class="arithmatex">\[ H^{oob}(x)= \arg\max_{y\in\mathcal Y} \sum_{t=1}^{T} \mathbb I(h_t(x)=y)\mathbb I(x\notin D_t) \]</div>
+<p>包外误差：</p>
+<div class="arithmatex">\[ \epsilon^{oob} =\frac1{|D|} \sum_{(x,y)\in D} \mathbb I(H^{oob}(x)\neq y) \]</div>
+<p><strong>作用：</strong></p>
+<ul>
+<li>估计集成模型的泛化误差。</li>
+<li>无须额外划分验证集。</li>
+<li>无须额外训练多组交叉验证模型。</li>
+</ul>
+<h2 id="5-为什么-bagging-能降低方差">5. 为什么 Bagging 能降低方差？<a class="headerlink" href="#5-为什么-bagging-能降低方差" title="Permanent link">&para;</a></h2>
+<p>假设各学习器预测方差均为 <span class="arithmatex">\(\sigma^2\)</span>，两两相关系数均为 <span class="arithmatex">\(\rho\)</span>，采用简单平均。</p>
+<div class="arithmatex">\[ \begin{aligned} \operatorname{Var}(H) &amp;=\frac1{T^2} [T\sigma^2+T(T-1)\rho\sigma^2]\\ &amp;=\rho\sigma^2+\frac{1-\rho}{T}\sigma^2 \end{aligned} \]</div>
+<ul>
+<li>当 <span class="arithmatex">\(\rho=0\)</span>，方差为 <span class="arithmatex">\(\sigma^2/T\)</span>。</li>
+<li>当 <span class="arithmatex">\(\rho=1\)</span>，方差为 <span class="arithmatex">\(\sigma^2\)</span>，集成无法降低方差。</li>
+<li>当 <span class="arithmatex">\(T\to\infty\)</span>，方差趋于 <span class="arithmatex">\(\rho\sigma^2\)</span>。</li>
+</ul>
+<p><strong>结论：</strong> 增加学习器数量和降低学习器之间的相关性，都有助于降低平均预测的方差。</p>
+<h2 id="6-时间复杂度">6. 时间复杂度<a class="headerlink" href="#6-时间复杂度" title="Permanent link">&para;</a></h2>
+<p>假设单个学习器训练复杂度为 <span class="arithmatex">\(O(m)\)</span>，额外采样等开销为 <span class="arithmatex">\(O(s)\)</span>：</p>
+<div class="arithmatex">\[ T(O(m)+O(s)) \]</div>
+<p>当 <span class="arithmatex">\(T\)</span> 为固定常数且额外开销较小时，与单个学习器训练复杂度同阶，并且支持并行计算。</p>
+<hr />
+<h1 id="四随机森林random-forest">四、随机森林（Random Forest）⭐⭐⭐<a class="headerlink" href="#四随机森林random-forest" title="Permanent link">&para;</a></h1>
+<h2 id="1-基本思想_1">1. 基本思想<a class="headerlink" href="#1-基本思想_1" title="Permanent link">&para;</a></h2>
+<p>随机森林是以决策树为基学习器的 Bagging 扩展，引入了额外的属性随机性。</p>
+<div class="arithmatex">\[ \text{随机森林} =\text{Bagging 决策树}+\text{随机属性选择} \]</div>
+<p>具有两种随机性：</p>
+<ul>
+<li><strong>样本随机性</strong>：通过 Bootstrap 采样构造训练集。</li>
+<li><strong>属性随机性</strong>：在决策树每个内部结点随机选择候选属性子集。</li>
+</ul>
+<h2 id="2-属性选择过程">2. 属性选择过程<a class="headerlink" href="#2-属性选择过程" title="Permanent link">&para;</a></h2>
+<p>假设当前结点有 <span class="arithmatex">\(d\)</span> 个可用属性。</p>
+<ol>
+<li>随机选择 <span class="arithmatex">\(k\)</span> 个候选属性。</li>
+<li>在这 <span class="arithmatex">\(k\)</span> 个属性中选择最优划分属性。</li>
+<li>递归构建决策树，每个结点重新随机选择。</li>
+</ol>
+<p>分类任务常用：</p>
+<div class="arithmatex">\[ k\approx\sqrt d \]</div>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(k\)</span> 的取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(k=d\)</span></td>
+<td>退化为普通决策树 Bagging</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(k=1\)</span></td>
+<td>属性随机性最大</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1&lt;k&lt;d\)</span></td>
+<td>权衡个体准确性与多样性</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-随机森林为什么可能优于-bagging">3. 随机森林为什么可能优于 Bagging？<a class="headerlink" href="#3-随机森林为什么可能优于-bagging" title="Permanent link">&para;</a></h2>
+<p>随机属性选择可以避免强特征反复主导不同决策树的划分，从而降低树之间的相关性，进一步降低集成方差。</p>
+<p>单棵随机森林决策树的准确性可能下降，但整体集成性能可能提高。</p>
+<p><strong>易错点：</strong> 随机森林在每个内部结点重新随机选择候选属性，而随机子空间法通常为每个学习器固定选择一次属性子集。</p>
+<hr />
+<h1 id="五三种经典集成算法对比-">五、三种经典集成算法对比 ⭐⭐⭐<a class="headerlink" href="#五三种经典集成算法对比-" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>AdaBoost</th>
+<th>Bagging</th>
+<th>随机森林</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练方式</td>
+<td>串行</td>
+<td>并行</td>
+<td>并行</td>
+</tr>
+<tr>
+<td>学习器依赖关系</td>
+<td>强依赖</td>
+<td>无须顺序依赖</td>
+<td>无须顺序依赖</td>
+</tr>
+<tr>
+<td>样本处理</td>
+<td>动态调整权重</td>
+<td>Bootstrap</td>
+<td>Bootstrap</td>
+</tr>
+<tr>
+<td>属性处理</td>
+<td>无特殊要求</td>
+<td>无特殊要求</td>
+<td>每个结点随机选择</td>
+</tr>
+<tr>
+<td>多样性来源</td>
+<td>样本权重变化</td>
+<td>样本随机性</td>
+<td>样本＋属性随机性</td>
+</tr>
+<tr>
+<td>分类结合方式</td>
+<td>加权投票</td>
+<td>通常等权投票</td>
+<td>投票或概率平均</td>
+</tr>
+<tr>
+<td>常用基学习器</td>
+<td>决策树桩、浅层树</td>
+<td>深层决策树</td>
+<td>决策树</td>
+</tr>
+<tr>
+<td>主要作用</td>
+<td>降低偏差</td>
+<td>降低方差</td>
+<td>降低相关性与方差</td>
+</tr>
+<tr>
+<td>包外估计</td>
+<td>不天然支持</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="六学习器结合策略-">六、学习器结合策略 ⭐⭐<a class="headerlink" href="#六学习器结合策略-" title="Permanent link">&para;</a></h1>
+<h2 id="1-平均法averaging">1. 平均法（Averaging）<a class="headerlink" href="#1-平均法averaging" title="Permanent link">&para;</a></h2>
+<p>适用于数值型输出。</p>
+<h3 id="简单平均法">简单平均法<a class="headerlink" href="#简单平均法" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ H(x)=\frac1T\sum_{i=1}^{T}h_i(x) \]</div>
+<h3 id="加权平均法">加权平均法<a class="headerlink" href="#加权平均法" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[ H(x)=\sum_{i=1}^{T}w_ih_i(x) \]</div>
+<p>其中：</p>
+<div class="arithmatex">\[ w_i\geq0,\qquad\sum_{i=1}^{T}w_i=1 \]</div>
+<p>简单平均是加权平均在 <span class="arithmatex">\(w_i=1/T\)</span> 时的特例。</p>
+<h2 id="2-投票法voting">2. 投票法（Voting）<a class="headerlink" href="#2-投票法voting" title="Permanent link">&para;</a></h2>
+<p>适用于分类任务。设 <span class="arithmatex">\(h_i^j(x)\)</span> 表示第 <span class="arithmatex">\(i\)</span> 个学习器对第 <span class="arithmatex">\(j\)</span> 个类别的输出。</p>
+<h3 id="绝对多数投票法majority-voting">绝对多数投票法（Majority Voting）<a class="headerlink" href="#绝对多数投票法majority-voting" title="Permanent link">&para;</a></h3>
+<p>某类别获得超过总票数一半的选票才输出，否则拒绝预测。</p>
+<div class="arithmatex">\[ H(x)= \begin{cases} c_j,&amp;\sum_{i=1}^{T}h_i^j(x)&gt;T/2\\ \text{rejection},&amp;\text{其他情况} \end{cases} \]</div>
+<h3 id="相对多数投票法plurality-voting">相对多数投票法（Plurality Voting）<a class="headerlink" href="#相对多数投票法plurality-voting" title="Permanent link">&para;</a></h3>
+<p>选择票数最多的类别。</p>
+<div class="arithmatex">\[ H(x)=c_{\arg\max_j\sum_{i=1}^{T}h_i^j(x)} \]</div>
+<h3 id="加权投票法weighted-voting">加权投票法（Weighted Voting）<a class="headerlink" href="#加权投票法weighted-voting" title="Permanent link">&para;</a></h3>
+<p>选择加权票数最大的类别。</p>
+<div class="arithmatex">\[ H(x)=c_{\arg\max_j\sum_{i=1}^{T}w_ih_i^j(x)} \]</div>
+<h3 id="硬投票与软投票">硬投票与软投票<a class="headerlink" href="#硬投票与软投票" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>个体输出</th>
+<th>结合方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬投票</td>
+<td>类别标签，<span class="arithmatex">\(h_i^j(x)\in\{0,1\}\)</span></td>
+<td>统计类别票数</td>
+</tr>
+<tr>
+<td>软投票</td>
+<td>类别概率，<span class="arithmatex">\(h_i^j(x)\in[0,1]\)</span></td>
+<td>对类别概率进行平均或加权平均</td>
+</tr>
+</tbody>
+</table>
+<p>软投票能够保留置信程度信息，但需要关注不同模型的概率校准问题。</p>
+<h2 id="3-学习法stacking-">3. 学习法——Stacking ⭐⭐<a class="headerlink" href="#3-学习法stacking-" title="Permanent link">&para;</a></h2>
+<p>利用一个新的学习器学习如何组合初级学习器的输出。</p>
+<ul>
+<li>初级学习器：<span class="arithmatex">\(h_1,h_2,\ldots,h_T\)</span>。</li>
+<li>次级学习器：<span class="arithmatex">\(h'\)</span>，也称元学习器。</li>
+<li>次级训练集：由初级学习器的预测结果构成。</li>
+</ul>
+<p>最终预测：</p>
+<div class="arithmatex">\[ H(x)=h'(h_1(x),h_2(x),\ldots,h_T(x)) \]</div>
+<p><strong>训练过程：</strong></p>
+<ol>
+<li>使用 K 折交叉验证训练各初级学习器。</li>
+<li>获得每个训练样本的折外预测（OOF）。</li>
+<li>将折外预测作为新特征，原始标签作为目标。</li>
+<li>训练次级学习器。</li>
+<li>使用完整训练集重新训练初级学习器，用于最终预测。</li>
+</ol>
+<p>使用 OOF 预测可以减少因初级学习器在自身训练数据上预测而产生的数据泄漏和过拟合。</p>
+<p>课件推荐将初级学习器的输出类概率作为输入，使用多响应线性回归（MLR）作为次级学习算法。</p>
+<h2 id="4-贝叶斯模型平均bma">4. 贝叶斯模型平均（BMA）<a class="headerlink" href="#4-贝叶斯模型平均bma" title="Permanent link">&para;</a></h2>
+<p>按照不同模型的后验概率进行加权平均：</p>
+<div class="arithmatex">\[ P(y\mid x,D)= \sum_iP(y\mid x,M_i,D)P(M_i\mid D) \]</div>
+<hr />
+<h1 id="七误差分歧分解-">七、误差－分歧分解 ⭐⭐⭐<a class="headerlink" href="#七误差分歧分解-" title="Permanent link">&para;</a></h1>
+<p>这是集成学习中解释“好而不同”的重要理论。</p>
+<p>适用条件为<strong>平方损失、数值预测、加权平均结合</strong>。</p>
+<p>设：</p>
+<div class="arithmatex">\[ H(x)=\sum_{i=1}^{T}w_ih_i(x), \qquad\sum_iw_i=1,\quad w_i\geq0 \]</div>
+<h2 id="1-基本定义">1. 基本定义<a class="headerlink" href="#1-基本定义" title="Permanent link">&para;</a></h2>
+<p>个体学习器分歧：</p>
+<div class="arithmatex">\[ A(h_i\mid x)=(h_i(x)-H(x))^2 \]</div>
+<p>平均分歧：</p>
+<div class="arithmatex">\[ \bar A(h\mid x)= \sum_iw_i(h_i(x)-H(x))^2 \]</div>
+<p>个体学习器误差：</p>
+<div class="arithmatex">\[ E(h_i\mid x)=(f(x)-h_i(x))^2 \]</div>
+<p>个体平均误差：</p>
+<div class="arithmatex">\[ \bar E(h\mid x)= \sum_iw_i(f(x)-h_i(x))^2 \]</div>
+<p>集成误差：</p>
+<div class="arithmatex">\[ E(H\mid x)=(f(x)-H(x))^2 \]</div>
+<h2 id="2-数学推导">2. 数学推导<a class="headerlink" href="#2-数学推导" title="Permanent link">&para;</a></h2>
+<p>省略自变量 <span class="arithmatex">\(x\)</span>，利用加减中间项 <span class="arithmatex">\(H\)</span>：</p>
+<div class="arithmatex">\[ \begin{aligned} \bar E &amp;=\sum_iw_i(f-h_i)^2\\ &amp;=\sum_iw_i[(f-H)+(H-h_i)]^2\\ &amp;=(f-H)^2\\ &amp;\quad+2(f-H)\sum_iw_i(H-h_i)\\ &amp;\quad+\sum_iw_i(H-h_i)^2 \end{aligned} \]</div>
+<p>由于：</p>
+<div class="arithmatex">\[ \sum_iw_i(H-h_i) =H\sum_iw_i-\sum_iw_ih_i=0 \]</div>
+<p>交叉项消失，因此：</p>
+<div class="arithmatex">\[ \bar E=E+\bar A \]</div>
+<p>对整个样本分布取期望，仍然成立：</p>
+<div class="arithmatex">\[ \Large E=\bar E-\bar A \]</div>
+<h2 id="3-重要结论">3. 重要结论<a class="headerlink" href="#3-重要结论" title="Permanent link">&para;</a></h2>
+<ul>
+<li><span class="arithmatex">\(\bar E\)</span> 越小，表示个体学习器准确性越高。</li>
+<li><span class="arithmatex">\(\bar A\)</span> 越大，表示个体学习器预测差异越大。</li>
+<li>个体平均误差固定时，分歧越大，集成误差越小。</li>
+<li>由于 <span class="arithmatex">\(\bar A\geq0\)</span>，所以 <span class="arithmatex">\(E\leq\bar E\)</span>。</li>
+<li>集成误差不一定小于最优个体学习器的误差。</li>
+</ul>
+<h2 id="4-为什么不能直接优化该公式">4. 为什么不能直接优化该公式？<a class="headerlink" href="#4-为什么不能直接优化该公式" title="Permanent link">&para;</a></h2>
+<ul>
+<li>总体误差和分歧定义在整个样本空间上，真实数据分布未知。</li>
+<li>准确性与多样性相互耦合，难以独立控制。</li>
+<li>该平方损失分解难以直接推广到采用 0/1 损失和投票的分类任务。</li>
+</ul>
+<h2 id="5-与偏差方差分解的区别">5. 与偏差－方差分解的区别<a class="headerlink" href="#5-与偏差方差分解的区别" title="Permanent link">&para;</a></h2>
+<p>|偏差－方差分解|误差－分歧分解|
+|---|---|---|
+|公式|<span class="arithmatex">\(E=Bias^2+Variance+Noise\)</span>|<span class="arithmatex">\(E=\bar E-\bar A\)</span>|
+|研究对象|学习算法的泛化误差|多个学习器的集成误差|
+|方差含义|对训练数据变化的敏感性|不同个体预测之间的差异|
+|期望效果|最终模型方差较小|个体误差固定时分歧较大|</p>
+<hr />
+<h1 id="八多样性度量-">八、多样性度量 ⭐⭐⭐<a class="headerlink" href="#八多样性度量-" title="Permanent link">&para;</a></h1>
+<p>对于两个二分类器，根据预测结果构造列联表。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(h_i=+1\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(h_i=-1\)</span></th>
+<th style="text-align: right;">合计</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(h_j=+1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(a\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(c\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(a+c\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(h_j=-1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(b\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(d\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(b+d\)</span></td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;"><span class="arithmatex">\(a+b\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(c+d\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>其中：</p>
+<div class="arithmatex">\[ m=a+b+c+d \]</div>
+<ul>
+<li>预测一致数量为 <span class="arithmatex">\(a+d\)</span>。</li>
+<li>预测不一致数量为 <span class="arithmatex">\(b+c\)</span>。</li>
+</ul>
+<h2 id="1-不合度量disagreement-measure">1. 不合度量（Disagreement Measure）<a class="headerlink" href="#1-不合度量disagreement-measure" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[ dis_{ij}=\frac{b+c}{m} \]</div>
+<p>取值范围 <span class="arithmatex">\([0,1]\)</span>，越大表示预测差异越大。</p>
+<h2 id="2-相关系数correlation-coefficient">2. 相关系数（Correlation Coefficient）<a class="headerlink" href="#2-相关系数correlation-coefficient" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[ \rho_{ij}= \frac{ad-bc} {\sqrt{(a+b)(a+c)(c+d)(b+d)}} \]</div>
+<p>取值范围 <span class="arithmatex">\([-1,1]\)</span>，越小通常表示多样性越高。</p>
+<h2 id="3-q-统计量q-statistic">3. Q-统计量（Q-Statistic）<a class="headerlink" href="#3-q-统计量q-statistic" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[ Q_{ij}=\frac{ad-bc}{ad+bc} \]</div>
+<p>取值范围 <span class="arithmatex">\([-1,1]\)</span>，与相关系数符号相同，且：</p>
+<div class="arithmatex">\[ |Q_{ij}|\geq|\rho_{ij}| \]</div>
+<h2 id="4-κ-统计量kappa-statistic">4. κ-统计量（Kappa Statistic）<a class="headerlink" href="#4-κ-统计量kappa-statistic" title="Permanent link">&para;</a></h2>
+<p>衡量扣除偶然一致性后的实际一致程度。</p>
+<div class="arithmatex">\[ \kappa=\frac{p_1-p_2}{1-p_2} \]</div>
+<p>实际一致率：</p>
+<div class="arithmatex">\[ p_1=\frac{a+d}{m} \]</div>
+<p>偶然一致率：</p>
+<div class="arithmatex">\[ p_2= \frac{(a+b)(a+c)+(c+d)(b+d)}{m^2} \]</div>
+<ul>
+<li><span class="arithmatex">\(\kappa=1\)</span>：完全一致。</li>
+<li><span class="arithmatex">\(\kappa=0\)</span>：一致程度与偶然一致相同。</li>
+<li><span class="arithmatex">\(\kappa&lt;0\)</span>：一致程度低于偶然一致。</li>
+</ul>
+<p>以上指标均需注意分母为零的特殊情况。</p>
+<h2 id="5-κ-误差图">5. κ-误差图<a class="headerlink" href="#5-κ-误差图" title="Permanent link">&para;</a></h2>
+<p>每一对分类器对应一个散点：</p>
+<div class="arithmatex">\[ \left(\kappa_{ij},\frac{\epsilon_i+\epsilon_j}{2}\right) \]</div>
+<ul>
+<li>横轴为 κ 值，越靠左通常多样性越高。</li>
+<li>纵轴为平均错误率，越靠下准确性越高。</li>
+<li>左下方是理想方向。</li>
+<li><span class="arithmatex">\(T\)</span> 个学习器共有 <span class="arithmatex">\(\frac{T(T-1)}2\)</span> 对。</li>
+</ul>
+<p>课件实验中，AdaBoost 的个体多样性更高，Bagging 的个体准确性更高，体现了准确性与多样性之间的权衡。</p>
+<hr />
+<h1 id="九多样性增强策略-">九、多样性增强策略 ⭐⭐<a class="headerlink" href="#九多样性增强策略-" title="Permanent link">&para;</a></h1>
+<p>主要有四种方法。</p>
+<table>
+<thead>
+<tr>
+<th>增强策略</th>
+<th>原理</th>
+<th>代表方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据样本扰动</td>
+<td>改变训练样本组成或权重</td>
+<td>Bagging、AdaBoost</td>
+</tr>
+<tr>
+<td>输入属性扰动</td>
+<td>改变训练时使用的特征集合</td>
+<td>随机子空间、随机森林</td>
+</tr>
+<tr>
+<td>输出表示扰动</td>
+<td>改变目标标签或任务表示</td>
+<td>翻转法、输出调制法、ECOC</td>
+</tr>
+<tr>
+<td>算法参数扰动</td>
+<td>改变算法参数、初始化或学习过程</td>
+<td>神经网络随机初始化、随机化决策树</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-数据样本扰动">1. 数据样本扰动<a class="headerlink" href="#1-数据样本扰动" title="Permanent link">&para;</a></h3>
+<p>对不稳定学习器更加有效。</p>
+<ul>
+<li>不稳定学习器：决策树、神经网络等。</li>
+<li>相对稳定学习器：线性学习器、SVM、朴素贝叶斯等，具体取决于数据与参数设置。</li>
+</ul>
+<h3 id="2-输入属性扰动">2. 输入属性扰动<a class="headerlink" href="#2-输入属性扰动" title="Permanent link">&para;</a></h3>
+<p>随机子空间法（Random Subspace）为每个学习器随机选择一个固定的属性子集，分别训练后进行投票。</p>
+<h3 id="3-输出表示扰动">3. 输出表示扰动<a class="headerlink" href="#3-输出表示扰动" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>翻转法（Flipping Output）</strong>：随机改变部分训练样本的类别标签。</li>
+<li><strong>输出调制法（Output Smearing）</strong>：将分类输出转化为连续回归目标，并引入扰动。</li>
+<li><strong>ECOC 纠错输出编码</strong>：将多分类问题分解为多个二分类子任务。</li>
+</ul>
+<h3 id="4-算法参数扰动">4. 算法参数扰动<a class="headerlink" href="#4-算法参数扰动" title="Permanent link">&para;</a></h3>
+<ul>
+<li>神经网络采用不同随机初始化、学习率或网络结构。</li>
+<li>决策树改变属性选择或划分过程。</li>
+</ul>
+<p>记忆方法：<strong>改样本、改特征、改标签、改算法。</strong></p>
+<hr />
+<h1 id="十选择性集成selective-ensemble">十、选择性集成（Selective Ensemble）⭐<a class="headerlink" href="#十选择性集成selective-ensemble" title="Permanent link">&para;</a></h1>
+<p>给定一组已经训练好的个体学习器，从中选择部分学习器构建最终集成，也称集成修剪（Ensemble Pruning）。</p>
+<p>主要目的：</p>
+<ul>
+<li>减小集成规模。</li>
+<li>降低存储和推理时间开销。</li>
+<li>去除冗余或有害学习器，可能增强泛化性能。</li>
+</ul>
+<p>MCBTA（Many Could Be Better Than All）指出，部分学习器构成的集成可能优于全部学习器构成的集成。</p>
+<p><strong>选择学习器时需要同时考虑个体性能与多样性、互补性，不能简单选择准确率最高的几个模型。</strong></p>
+<hr />
+<h1 id="十一本章重难点速记">十一、本章重难点速记<a class="headerlink" href="#十一本章重难点速记" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>重要程度</th>
+<th>知识点</th>
+<th>掌握要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⭐⭐⭐</td>
+<td>AdaBoost 算法</td>
+<td>会手算样本权重、错误率、学习器权重</td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>AdaBoost 推导</td>
+<td>会推导指数损失、<span class="arithmatex">\(\alpha_t\)</span> 和权重更新公式</td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>Bootstrap 采样</td>
+<td>会推导 63.2% 和 36.8%</td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>包外估计</td>
+<td>理解原理并能计算 OOB 误差</td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>随机森林</td>
+<td>掌握两种随机性及与 Bagging 的区别</td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>误差－分歧分解</td>
+<td>会证明 <span class="arithmatex">\(E=\bar E-\bar A\)</span></td>
+</tr>
+<tr>
+<td>⭐⭐⭐</td>
+<td>多样性度量</td>
+<td>会根据列联表计算四种指标</td>
+</tr>
+<tr>
+<td>⭐⭐</td>
+<td>结合策略</td>
+<td>区分各种投票法、平均法、Stacking</td>
+</tr>
+<tr>
+<td>⭐⭐</td>
+<td>多样性增强</td>
+<td>掌握四种扰动方式</td>
+</tr>
+<tr>
+<td>⭐</td>
+<td>选择性集成</td>
+<td>理解为什么学习器并非越多越好</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最后用六句话串联整章内容：</strong></p>
+<ol>
+<li>集成学习的核心是<strong>好而不同</strong>。</li>
+<li>Boosting 逐轮纠错，主要降低偏差。</li>
+<li>Bagging 并行采样，主要降低方差。</li>
+<li>随机森林进一步引入属性随机性，降低学习器之间的相关性。</li>
+<li>平均法、投票法和学习法解决如何结合多个学习器的问题。</li>
+<li>误差－分歧分解揭示了准确性与多样性的关系，选择性集成进一步说明了学习器并非越多越好。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/helloi9" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "content.tooltips"], "search": "../../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
